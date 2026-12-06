@@ -1,0 +1,103 @@
+/* Palette: fluorescent-lit wall, form paper, carbon-copy blue ink, rejection-stamp red */
+:root{--wall:#D5E0D6;--paper:#F2F5EF;--ink:#26359B;--print:#2A2E2B;--rule:#7D8B80;--stamp:#B8232F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wall);color:var(--print);font:16px/1.5 "Archivo",system-ui,sans-serif}
+main{max-width:960px;margin:0 auto;padding:2.5rem 1rem 4rem;display:grid;gap:1.5rem}
+h1{font:400 clamp(2.6rem,9vw,6rem)/.9 "Archivo Black","Archivo",sans-serif;letter-spacing:-.04em;color:var(--ink);margin:0}
+h2{font:600 1.25rem "Archivo",sans-serif;margin:0 0 1rem}
+h3{font:600 1rem "Archivo",sans-serif;margin:1.5rem 0 .5rem}
+.sub{max-width:62ch;margin:1rem 0 0}
+.paper{background:var(--paper);border:2px solid var(--print);padding:1.5rem;position:relative}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.75rem}
+.field{border:1px solid var(--rule);padding:.4rem .6rem;font-size:.8rem;display:block}
+.field.wide,.error,button{grid-column:1/-1}
+input{display:block;width:100%;border:0;background:transparent;font:1.05rem "Courier Prime",monospace;color:var(--ink);padding:.2rem 0;outline:0}
+.field:focus-within{outline:3px solid var(--ink);outline-offset:1px}
+input[type=range]{padding:0}
+button{font:600 1.1rem "Archivo",sans-serif;background:var(--ink);color:var(--paper);border:0;padding:.9rem;cursor:pointer}
+button:hover{background:var(--print)} button:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
+.error{color:var(--stamp);margin:0;min-height:1.5em}
+.stamp{position:absolute;top:1rem;right:1rem;border:4px solid var(--stamp);color:var(--stamp);font:400 1.3rem "Archivo Black",sans-serif;padding:.2rem .7rem;transform:rotate(-7deg);animation:thud .3s ease-out}
+@keyframes thud{from{transform:rotate(-7deg) scale(2.2);opacity:0}}
+canvas{width:100%;height:360px;display:block;border:1px solid var(--rule);margin-top:1rem}
+.legend{font-size:.85rem;display:flex;gap:1.2rem;flex-wrap:wrap;align-items:center}
+.legend .dot{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;margin-right:.3rem;vertical-align:-1px}
+.ok{background:var(--ink)}.bad{background:var(--stamp)}.ring{border:2px solid var(--print)}
+ul{padding-left:1.2rem;margin:0;font-family:"Courier Prime",monospace}
+
+@media (prefers-reduced-motion:reduce){.stamp{animation:none}}
+
+.mood-head{display:flex;justify-content:space-between;align-items:center;gap:2rem;margin-bottom:.4rem}
+output{font:1.9rem "Courier Prime",monospace;color:var(--ink);background:#fff;border:2px solid var(--ink);min-width:3.6rem;text-align:center;padding:.1rem .7rem}
+.plus{font:700 1.2rem/1 "Archivo",sans-serif;margin-right:.3rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.75rem;margin:1rem 0}
+.stat{border:1px solid var(--rule);padding:.5rem .8rem}
+.stat span{display:block;font-size:.8rem;color:var(--rule)}
+.stat strong{font:400 1.8rem "Courier Prime",monospace;color:var(--ink)}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.bar{display:grid;grid-template-columns:7.5rem 1fr 2rem;gap:.6rem;align-items:center;font-size:.9rem;margin:.3rem 0}
+.bar b{font-weight:400;text-transform:capitalize;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar i{display:block;height:1rem;background:var(--ink)}
+.bar em{font:normal .95rem "Courier Prime",monospace;text-align:right}
+.why{text-decoration:none;color:var(--stamp);font-size:.85rem}
+.struck{text-decoration:line-through;text-decoration-color:var(--stamp)}
+.about p{max-width:62ch;margin:0}
+
+/* =====================================================================
+   v2 (Mini-Project Two) additions
+   ===================================================================== */
+
+/* department bulletin (changes with recent visitors) */
+.bulletin{display:inline-block;margin:1.2rem 0 0;padding:.45rem .8rem;border:2px dashed var(--ink);font:.95rem "Courier Prime",monospace;color:var(--ink);background:var(--paper)}
+
+/* behavioural analysis on the receipt */
+.analysis{border-top:1px dashed var(--rule);margin-top:1rem}
+.meter{position:relative;height:1.1rem;border:1px solid var(--print);background:#fff;margin:.4rem 0 .8rem}
+.meter i{display:block;height:100%;width:0;background:var(--ink);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.meter i.over{background:var(--stamp)}
+.meter b{position:absolute;top:-.35rem;bottom:-.35rem;width:2px;background:var(--stamp)}
+#accuse li{opacity:0;animation:typeIn .5s forwards;color:var(--stamp)}
+@keyframes typeIn{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+
+/* live polygraph */
+.polygraph{position:fixed;right:1rem;bottom:1rem;width:260px;background:var(--paper);border:2px solid var(--print);padding:.4rem .5rem .5rem;z-index:20;box-shadow:4px 4px 0 rgba(42,46,43,.15)}
+.poly-head{font:600 .7rem "Archivo",sans-serif;letter-spacing:.08em;display:flex;align-items:center;gap:.4rem}
+.poly-head em{margin-left:auto;font:normal .8rem "Courier Prime",monospace;color:var(--stamp)}
+.rec{width:.55rem;height:.55rem;border-radius:50%;background:var(--stamp);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.2}}
+.polygraph canvas{height:64px;margin-top:.3rem;border:1px solid var(--rule);background:#fff}
+
+/* archive search form */
+.search{margin-top:1rem}
+select{display:block;width:100%;border:0;background:transparent;font:1rem "Courier Prime",monospace;color:var(--ink);padding:.2rem 0;outline:0}
+.field.check{display:flex;align-items:center;gap:.5rem;font-size:.9rem}
+.field.check input{width:auto;display:inline-block}
+
+/* archive files */
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin-top:1rem}
+.file{--age:0;--tilt:0deg;position:relative;background:#fbfaf3;border:1px solid var(--print);padding:1rem;font-size:.9rem;
+  transform:rotate(var(--tilt));filter:sepia(calc(var(--age) * .8)) contrast(calc(1 - var(--age) * .1));
+  box-shadow:3px 3px 0 rgba(42,46,43,.12);animation:fileIn .4s both;transition:transform .2s}
+.file:hover{transform:rotate(0) translateY(-3px);z-index:2}
+@keyframes fileIn{from{opacity:0;transform:translateY(12px) rotate(var(--tilt))}}
+.file header{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.redacted{font:1rem "Courier Prime",monospace;color:var(--print);letter-spacing:-.1em}
+.mini-stamp{border:2px solid var(--ink);color:var(--ink);font:400 .7rem "Archivo Black",sans-serif;padding:.05rem .35rem;transform:rotate(-6deg)}
+.file.cleansed .mini-stamp{border-color:var(--stamp);color:var(--stamp)}
+.file .label{font-weight:600;color:var(--ink);margin:.6rem 0 .2rem}
+.file .meta{margin:0 0 .6rem;text-transform:capitalize}
+.meter-row{display:grid;grid-template-columns:5.5rem 1fr 2rem;gap:.5rem;align-items:center;font-size:.8rem}
+.meter.small{height:.6rem;margin:.25rem 0}
+.meter-row em{font:normal .85rem "Courier Prime",monospace;text-align:right}
+.unwatched{font-size:.8rem;color:var(--rule);font-style:italic;margin:.25rem 0}
+.file .statement{font-family:"Courier Prime",monospace;margin:.7rem 0 .3rem}
+.statement span.typing::after{content:"▌";color:var(--ink);animation:blink .8s infinite}
+.statement span.paused::after{color:var(--stamp)}
+.replay{display:block;margin-top:.4rem;background:transparent;color:var(--ink);border:1px solid var(--ink);font:600 .75rem "Archivo",sans-serif;padding:.3rem .5rem}
+.replay:hover{background:var(--ink);color:var(--paper)}
+.replay:disabled{opacity:.4;cursor:default}
+.file .why{margin:.2rem 0 0}
+.when{font-size:.75rem;color:var(--rule);margin:.5rem 0 0}
+
+@media (max-width:600px){.polygraph{width:180px}}
+@media (prefers-reduced-motion:reduce){.rec,#accuse li,.file{animation:none;opacity:1}}
