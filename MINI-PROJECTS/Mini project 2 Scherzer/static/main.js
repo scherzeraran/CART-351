@@ -58,8 +58,7 @@ async function loadCollective() {
     state = await res.json();
   } catch { $("summary").textContent = "The file cabinet could not be opened. Is the server running?"; return; }
   // NEW: the bulletin changes with whoever filled out the form recently
-  $("bulletin").innerHTML = `Department status: <strong>${state.machine}</strong>. Hesitation threshold today: `
-    + `<strong>${state.threshold}</strong> / 100, learned from the last ${state.watched} watched visitor(s).`;
+  showBulletin(state);
   const c = state.composite;
   $("summary").textContent = state.total === 0
     ? "The file cabinet is empty. Be the first to submit."
@@ -87,6 +86,17 @@ async function loadCollective() {
     const li = document.createElement("li"); li.textContent = t; st.append(li);
   });
   draw();
+}
+
+// NEW: the department bulletin: how strict the machine is today (learned from recent visitors)
+function showBulletin(s) {
+  $("bulletinDate").textContent = new Date().toLocaleDateString("en-CA", { year: "numeric", month: "long", day: "numeric" });
+  const mood = $("machineMood");
+  mood.textContent = s.machine;
+  mood.className = "machine-mood " + s.machine.toLowerCase();
+  $("limitNum").textContent = s.threshold;
+  $("limitMark").style.left = s.threshold + "%";
+  $("watchedNum").textContent = s.watched;  // how many recent visitors the threshold was learned from (max 30)
 }
 
 // Horizontal bar chart: pairs = [[name, count], ...]

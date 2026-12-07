@@ -179,12 +179,13 @@ def accusations(typing):
 
 def threshold():
     """LIVING PART: the line between 'normal' and 'hesitant' is learned from the last 30 watched visitors
-    (average + one standard deviation). The machine is never the same two days in a row."""
+    (average + one standard deviation). The machine is never the same two days in a row.
+    Returns (threshold, how many visitors it was learned from)."""
     recent = list(files.find({"hesitation": {"$exists": True}}, {"hesitation": 1, "_id": 0})
                   .sort("time", -1).limit(30))
     vals = [r["hesitation"] for r in recent]
-    if len(vals) < 3:
-        return 60, len(vals)
+    if not vals:
+        return 60, 0  # nobody watched yet: the department's starting line
     return max(35, min(round(mean(vals) + pstdev(vals)), 85)), len(vals)
 
 

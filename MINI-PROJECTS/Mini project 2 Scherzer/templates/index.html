@@ -20,7 +20,23 @@
       <p class="sub">Form 351-L, Department of Plausible Persons. Our model needs your details to understand people like
         you. Answer truthfully, dishonest or improbable entries are detected and cleansed.</p>
       <!-- NEW: changes from day to day, learned from the most recent visitors -->
-      <p class="bulletin" id="bulletin">Contacting the department…</p>
+      <div class="bulletin" id="bulletin" aria-live="polite">
+        <div class="bulletin-head">
+          <span>Department bulletin</span>
+          <span id="bulletinDate"></span>
+        </div>
+        <div class="bulletin-body">
+          <strong id="machineMood" class="machine-mood">…</strong>
+          <div class="bulletin-text">
+            <p>Hesitation above <strong id="limitNum">…</strong> / 100 is flagged as lying.</p>
+            <div class="limit-track" aria-hidden="true"><b id="limitMark"></b></div>
+          </div>
+          <div class="model-count">
+            <strong id="watchedNum">…</strong>
+            <span>visitors in the model</span>
+          </div>
+        </div>
+      </div>
     </header>
 
     <section class="paper" aria-labelledby="f">

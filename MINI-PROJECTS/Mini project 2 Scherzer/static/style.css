@@ -47,8 +47,25 @@ output{font:1.9rem "Courier Prime",monospace;color:var(--ink);background:#fff;bo
    v2 (Mini-Project Two) additions
    ===================================================================== */
 
-/* department bulletin (changes with recent visitors) */
-.bulletin{display:inline-block;margin:1.2rem 0 0;padding:.45rem .8rem;border:2px dashed var(--ink);font:.95rem "Courier Prime",monospace;color:var(--ink);background:var(--paper)}
+/* department bulletin (changes with recent visitors): an official notice slip, same width as the form */
+.bulletin{margin:1.5rem 0 0;background:var(--paper);border:2px solid var(--print)}
+.bulletin-head{display:flex;justify-content:space-between;gap:1rem;background:var(--print);color:var(--paper);
+  font:600 .75rem "Archivo",sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:.35rem 1rem}
+.bulletin-body{display:grid;grid-template-columns:auto 1fr auto;gap:1.5rem;align-items:center;padding:.9rem 1.2rem 1rem}
+.machine-mood{display:inline-block;font:400 1.3rem "Archivo Black",sans-serif;border:4px solid currentColor;
+  padding:.1rem .6rem;transform:rotate(-4deg);animation:thud .3s ease-out}
+.machine-mood.paranoid{color:var(--stamp)}
+.machine-mood.watchful{color:var(--ink)}
+.machine-mood.lenient{color:var(--rule)}
+.bulletin-text p{margin:0 0 .5rem;font-size:.95rem}
+.bulletin-text strong{font:700 1.05rem "Courier Prime",monospace;color:var(--ink)}
+.model-count{border-left:1px solid var(--rule);padding-left:1.2rem;text-align:center;min-width:6.5rem}
+.model-count strong{display:block;font:400 2rem/1 "Courier Prime",monospace;color:var(--ink)}
+.model-count span{display:block;font-size:.75rem;color:var(--rule);margin-top:.2rem}
+.limit-track{position:relative;height:.7rem;border:1px solid var(--print);
+  background:linear-gradient(90deg,#fff 0%,#fff 35%,rgba(184,35,47,.35) 100%)}
+.limit-track b{position:absolute;top:-.45rem;bottom:-.45rem;width:3px;margin-left:-1.5px;background:var(--stamp);transition:left .8s ease}
+@media (max-width:560px){.bulletin-body{grid-template-columns:1fr}.model-count{border:0;padding:0;text-align:left}}
 
 /* behavioural analysis on the receipt */
 .analysis{border-top:1px dashed var(--rule);margin-top:1rem}
