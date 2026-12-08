@@ -3,6 +3,7 @@ PLEASE DON'T LIE (v2)  -  CART 351 Mini-Project Two
 A bureaucratic intake form that asks for your data, watches HOW you type it,
 then rewards you for corrupting it. Every file is kept in a MongoDB archive
 that anyone can search.
+Aran Scherzer
 
 What is new since Mini-Project One:
   1. Storage moved from a JSON file to MongoDB Atlas (the old JSON file now seeds the database).
@@ -22,11 +23,9 @@ What is new since Mini-Project One:
      - PyMongo documentation: https://pymongo.readthedocs.io/
      - Classmate feedback from the Mini-Project One presentation (memory of the user, reading
        the "type" of person) and Nat's project (tracking what people type, keystrokes and pauses)
-     - AI assistance: Claude (Anthropic) was used to help write and debug parts of this code.
-       The concept, design decisions and final edits are the author's.
+     - AI assistance: Claude was used to help and debug parts of this code.
 
-Run:  pip install -r requirements.txt  ->  put your .env next to this file  ->  python app.py
-      ->  http://127.0.0.1:5050
+
 """
 import hashlib, json, os, re, time, uuid
 from collections import Counter
@@ -80,7 +79,7 @@ def seed_from_json():
         print(f"Seeded the archive with {len(rows)} files from {SEED_FILE}")
 
 
-# ---------- the "algorithm" (from Mini-Project One) ----------
+# ---------- the algorithm (from Mini-Project One) ----------
 def dirt_score(e, accepted):
     """0-100: how far this person sits from the 'average citizen' (numbers) and how rare their words are."""
     devs = []
@@ -122,7 +121,7 @@ def verdict(dirt):
 
 # ---------- NEW: typing surveillance ----------
 def clean_typing(raw):
-    """Keep only the numbers we expect from the browser (never trust the client)."""
+    """Keeps only the numbers expected from the browser."""
     out = {}
     raw = raw if isinstance(raw, dict) else {}
     for f in WATCHED:
@@ -134,7 +133,7 @@ def clean_typing(raw):
 
 
 def clean_replay(raw):
-    """The keystroke rhythm of the statement: [[delay_ms, key], ...] (key = one character, '⌫', or pasted text)."""
+    """The keystroke rhythm of the statement"""
     out = []
     for item in (raw if isinstance(raw, list) else [])[:400]:
         if isinstance(item, list) and len(item) == 2:
@@ -159,7 +158,7 @@ def hesitation(typing):
 
 
 def accusations(typing):
-    """Turn the numbers into the machine's suspicious sentences (most suspicious fields first)."""
+    """Turns the numbers into the machine's suspicious sentences (most suspicious fields first)."""
     lines = []
     ranked = sorted(typing.items(), key=lambda kv: field_score(kv[1]), reverse=True)
     for f, t in ranked:
@@ -196,7 +195,7 @@ def mood_of_machine(limit):
 
 
 def composite():
-    """The 'Average Person', built ONLY from accepted entries (MongoDB query: status == accepted)."""
+    """The 'Average Person', built only from accepted entries (MongoDB query: status == accepted)."""
     ok = list(files.find({"status": "accepted"}, PUBLIC))
     avg = lambda k: round(mean(r[k] for r in ok), 1) if ok else None
     tally = lambda k: Counter(r[k].lower() for r in ok).most_common(8)
@@ -230,12 +229,12 @@ def submit():
     e["dirt"] = dirt_score(e, accepted)
     e["reasons"] = cleanse_reasons(e)
 
-    # NEW: behavioural analysis
+    # Behavioural analysis
     e["typing"] = clean_typing(p.get("typing"))
     e["replay"] = clean_replay(p.get("replay"))
     e["hesitation"] = hesitation(e["typing"])
     e["accusations"] = accusations(e["typing"])
-    limit, _ = threshold()  # computed BEFORE this file is added, from the people who came before
+    limit, _ = threshold()  # computed before this file is added, from the people who came before
     if e["hesitation"] > limit:
         e["reasons"].append("hesitation above department average")
 
@@ -250,7 +249,7 @@ def submit():
                    hesitation=e["hesitation"], threshold=limit, accusations=e["accusations"])
 
 
-@app.get("/api/data")  # FETCH #2: the collective picture (same as Mini-Project One, now from MongoDB)
+@app.get("/api/data")  # FETCH #2: the collective picture
 def data():
     rows = list(files.find({}, PUBLIC).sort("time", 1))
     limit, watched = threshold()
@@ -264,7 +263,7 @@ def data():
     )
 
 
-@app.get("/api/archive")  # FETCH #3 (NEW): search the archive with the visitor's own conditions
+@app.get("/api/archive")  # FETCH #3 (new): search the archive with the visitor's own conditions
 def archive():
     """Builds a MongoDB filter from the search form:
        q        -> occupation OR city contains the text ($regex, case-insensitive)
