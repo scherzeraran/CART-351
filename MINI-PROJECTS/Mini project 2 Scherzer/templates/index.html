@@ -19,7 +19,7 @@
       <h1>Please Don’t Lie</h1>
       <p class="sub">Form 351-L, Department of Plausible Persons. Our model needs your details to understand people like
         you. Answer truthfully, dishonest or improbable entries are detected and cleansed.</p>
-      <!-- NEW: changes from day to day, learned from the most recent visitors -->
+      <!-- changes from day to day, learned from the most recent visitors -->
       <div class="bulletin" id="bulletin" aria-live="polite">
         <div class="bulletin-head">
           <span>Department bulletin</span>
@@ -65,7 +65,7 @@
       <p>Classified as <strong id="label"></strong> (<span id="conf"></span>% confidence).</p>
       <p>Dirt score <strong id="dirt"></strong> / 100. <span id="verdict"></span></p>
       <p id="note"></p>
-      <!-- NEW: behavioural analysis of how the form was typed -->
+      <!-- behavioural analysis of how the form was typed -->
       <div class="analysis">
         <h3>Behavioural analysis</h3>
         <p>Hesitation <strong id="hes"></strong> / 100 (department threshold <span id="thr"></span>).</p>
@@ -105,7 +105,7 @@
       <h3>Recent statements</h3>
       <ul id="statements"></ul>
     </section>
-    <!-- NEW: the archive, searched with MongoDB using the visitor's own conditions -->
+    <!-- The archive, searched with MongoDB using the visitor's own conditions -->
     <section class="paper" aria-labelledby="arch">
       <h2 id="arch">The Archive</h2>
       <p class="sub">Every file the department has ever collected, including the cleansed ones. Names are
@@ -130,7 +130,8 @@
           <div class="mood-head"><label for="minDirt">Minimum dirt score</label><output id="dirtOut">0</output></div>
           <input id="minDirt" name="min_dirt" type="range" min="0" max="100" value="0" step="5">
         </div>
-        <label class="field check"><input type="checkbox" name="hesitant" value="1"> only files flagged for hesitation</label>
+        <label class="field check"><input type="checkbox" name="hesitant" value="1"> only files flagged for
+          hesitation</label>
         <button type="submit">Pull files</button>
       </form>
       <p class="sub" id="found"></p>
@@ -147,7 +148,7 @@
         filled out the form before you, so the machine's idea of normal keeps shifting.</p>
     </section>
   </main>
-  <!-- NEW: live polygraph that reacts to every keystroke -->
+  <!-- live polygraph that reacts to every keystroke -->
   <aside class="polygraph" aria-hidden="true">
     <div class="poly-head"><span class="rec"></span>SURVEILLANCE ACTIVE <em id="polyState">calm</em></div>
     <canvas id="poly"></canvas>

@@ -1,8 +1,9 @@
 /* PLEASE DON'T LIE (v2) - front end
-   From Mini-Project One: form submit (fetch POST), collective charts (fetch GET), scatter canvas.
+   Aran Scherzer   
+   From Mini-Project One form submit (fetch POST), collective charts (fetch GET), scatter canvas.
    NEW in v2: typing surveillance + live polygraph, behavioural analysis on the receipt,
    the department bulletin (living threshold), and the searchable Archive (fetch GET with conditions).
-   AI assistance: Claude (Anthropic) helped write and debug parts of this file. */
+   AI assistance: Claude helped debug parts of this file. */
 const $ = id => document.getElementById(id);
 const form = $("intake"), canvas = $("field");
 let state = null, mineId = null;
@@ -16,7 +17,7 @@ form.addEventListener("submit", async e => {
   try {
     const res = await fetch("/api/submit", {            // FETCH #1: send the user's data
       method: "POST", headers: { "Content-Type": "application/json" },
-      // NEW: the answers AND how they were typed
+      // the answers AND how they were typed
       body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), typing: typingSummary(), replay })
     });
     const out = await res.json();
@@ -37,7 +38,7 @@ function showReceipt(o) {
   $("note").textContent = o.status === "cleansed"
     ? `Flagged: ${o.reasons.join(", ")}. Your data was removed from the model. We kept a copy anyway.`
     : "Your data now helps define what a normal person looks like.";
-  // NEW: behavioural analysis
+  // behavioural analysis
   $("hes").textContent = o.hesitation; $("thr").textContent = o.threshold;
   $("hesBar").style.width = "0%";
   requestAnimationFrame(() => requestAnimationFrame(() => $("hesBar").style.width = o.hesitation + "%"));
@@ -57,7 +58,7 @@ async function loadCollective() {
     if (!res.ok) throw new Error(res.status);
     state = await res.json();
   } catch { $("summary").textContent = "The file cabinet could not be opened. Is the server running?"; return; }
-  // NEW: the bulletin changes with whoever filled out the form recently
+  // the bulletin changes with whoever filled out the form recently
   showBulletin(state);
   const c = state.composite;
   $("summary").textContent = state.total === 0
@@ -88,7 +89,7 @@ async function loadCollective() {
   draw();
 }
 
-// NEW: the department bulletin: how strict the machine is today (learned from recent visitors)
+// the department bulletin: how strict the machine is today (learned from recent visitors)
 function showBulletin(s) {
   $("bulletinDate").textContent = new Date().toLocaleDateString("en-CA", { year: "numeric", month: "long", day: "numeric" });
   const mood = $("machineMood");
@@ -112,7 +113,7 @@ function bars(id, pairs) {
   });
 }
 
-// Scatter: x = age (0-120), y = hours slept (0-24). Axes have ticks and gridlines; no text sits on the data.
+// Scatter: x = age (0-120), y = hours slept (0-24). Axes have ticks and gridlines, no text sits on the data.
 function draw() {
   if (!state) return;
   const dpr = window.devicePixelRatio || 1, w = canvas.clientWidth, h = canvas.clientHeight;
@@ -152,10 +153,10 @@ loadCollective();
 
 
 /* =====================================================================
-   NEW: TYPING SURVEILLANCE
+   TYPING SURVEILLANCE
    For every watched field: total time focused, longest pause between keys
    (including the pause before the first key), keystrokes, deletions, pasting.
-   For the statement we also keep the full rhythm so the Archive can replay it.
+   For the statement it also keeps the full rhythm so the Archive can replay it.
    ===================================================================== */
 const WATCHED = ["name", "occupation", "city", "age", "sleep", "statement"];
 let track = {}, replay = [];
@@ -232,7 +233,7 @@ function drawPolygraph() {
 requestAnimationFrame(drawPolygraph);
 
 /* =====================================================================
-   NEW: THE ARCHIVE
+   THE ARCHIVE
    The visitor's conditions go to /api/archive as a query string; Flask turns
    them into a MongoDB find() with $regex / $gte / $gt and a sort.
    ===================================================================== */
@@ -258,7 +259,7 @@ async function pullFiles() {
 function fileCard(f, now, i) {
   const card = document.createElement("article");
   card.className = "file " + f.status;
-  // LIVING PART: files yellow with age (fully aged after 10 days); slight random tilt per file
+  // Living part: files yellow with age (fully aged after 10 days), slight random tilt per file
   const days = (now - f.time) / 86400;
   card.style.setProperty("--age", Math.min(days / 10, 1).toFixed(2));
   card.style.setProperty("--tilt", ((parseInt(f.id.slice(0, 4), 16) % 7) - 3) * 0.4 + "deg");
